@@ -5,6 +5,7 @@ import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
 import QtQuick.Layouts
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -75,7 +76,7 @@ PluginComponent {
     horizontalBarPill: Component {
         Row {
             spacing: Theme.spacingS
-            DankIcon {
+            DIcon {
                 name: "animation"
                 size: Theme.barIconSize(root.barThickness, -4)
                 color: Theme.widgetIconColor
@@ -104,7 +105,7 @@ PluginComponent {
     verticalBarPill: Component {
         Column {
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 name: "animation"
                 size: Theme.barIconSize(root.barThickness, -4)
                 color: Theme.widgetIconColor
@@ -129,7 +130,7 @@ PluginComponent {
             radius: Theme.cornerRadius
             color: Theme.withAlpha(Theme.surfaceContainerHigh, Theme.popupTransparency)
 
-            DankFlickable {
+            DFlickable {
                 anchors.fill: parent
                 anchors.margins: Theme.spacingM
                 contentHeight: detailColumn.height
@@ -211,7 +212,7 @@ PluginComponent {
                             Row {
                                 spacing: Theme.spacingS
 
-                                DankButton {
+                                DButton {
                                     text: "Add include"
                                     height: 32
                                     enabled: root.daemonSurface && !root.daemonSurface._includeWritePending
@@ -220,7 +221,7 @@ PluginComponent {
                                             root.daemonSurface.acceptNiriInclude();
                                     }
                                 }
-                                DankButton {
+                                DButton {
                                     text: "Show instructions"
                                     height: 32
                                     visible: !root.showIncludeInstructions
@@ -246,7 +247,7 @@ PluginComponent {
                             anchors.margins: Theme.spacingS
                             spacing: Theme.spacingS
 
-                            DankButton {
+                            DButton {
                                 text: "‹"
                                 implicitWidth: 36
                                 implicitHeight: 36
@@ -264,7 +265,7 @@ PluginComponent {
                                 elide: Text.ElideRight
                             }
 
-                            DankButton {
+                            DButton {
                                 text: "›"
                                 implicitWidth: 36
                                 implicitHeight: 36
@@ -296,7 +297,7 @@ PluginComponent {
                                 color: Theme.surfaceText
                             }
 
-                            DankDropdown {
+                            DDropdown {
                                 id: animDropdown
                                 width: parent.width
                                 compactMode: true
@@ -430,7 +431,7 @@ PluginComponent {
                                     anchors.leftMargin: Theme.spacingS
                                     spacing: Theme.spacingM
 
-                                    DankIcon {
+                                    DIcon {
                                         name: root.ignoreWindowOpened ? "check_box" : "check_box_outline_blank"
                                         color: root.ignoreWindowOpened ? Theme.primary : Theme.surfaceVariantText
                                         size: Theme.iconSize
@@ -469,7 +470,7 @@ PluginComponent {
                                     anchors.leftMargin: Theme.spacingS
                                     spacing: Theme.spacingM
 
-                                    DankIcon {
+                                    DIcon {
                                         name: root.ignoreWindowClosed ? "check_box" : "check_box_outline_blank"
                                         color: root.ignoreWindowClosed ? Theme.primary : Theme.surfaceVariantText
                                         size: Theme.iconSize
@@ -513,7 +514,7 @@ PluginComponent {
                             anchors.margins: Theme.spacingM
                             spacing: Theme.spacingM
 
-                            DankIcon {
+                            DIcon {
                                 name: root.showInBar ? "check_box" : "check_box_outline_blank"
                                 color: root.showInBar ? Theme.primary : Theme.surfaceVariantText
                                 size: Theme.iconSize
@@ -542,7 +543,7 @@ PluginComponent {
                     }
 
                     // ── Restart (rescan presets / reload settings) ──
-                    DankButton {
+                    DButton {
                         text: "Restart Daemon"
                         width: parent.width
                         height: 36
@@ -569,7 +570,7 @@ PluginComponent {
                     width: parent.width
                     height: root.popoutHeight - mainPopout.headerHeight - Theme.spacingM * 2
 
-                    DankFlickable {
+                    DFlickable {
                         id: popoutFlickable
                         anchors.fill: parent
                         anchors.margins: Theme.spacingM
@@ -593,7 +594,7 @@ PluginComponent {
                                     anchors.margins: Theme.spacingS
                                     spacing: Theme.spacingS
 
-                                    DankButton {
+                                    DButton {
                                         text: "‹"
                                         implicitWidth: 50
                                         implicitHeight: 36
@@ -611,7 +612,7 @@ PluginComponent {
                                         elide: Text.ElideRight
                                     }
 
-                                    DankButton {
+                                    DButton {
                                         text: "›"
                                         implicitWidth: 50
                                         implicitHeight: 36
@@ -643,7 +644,7 @@ PluginComponent {
                                         color: Theme.surfaceText
                                     }
 
-                                    DankDropdown {
+                                    DDropdown {
                                         id: popoutAnimDropdown
                                         width: parent.width
                                         compactMode: true
@@ -774,7 +775,7 @@ PluginComponent {
                                             anchors.leftMargin: Theme.spacingS
                                             spacing: Theme.spacingM
 
-                                            DankIcon {
+                                            DIcon {
                                                 name: root.ignoreWindowOpened ? "check_box" : "check_box_outline_blank"
                                                 color: root.ignoreWindowOpened ? Theme.primary : Theme.surfaceVariantText
                                                 size: Theme.iconSize
@@ -813,7 +814,7 @@ PluginComponent {
                                             anchors.leftMargin: Theme.spacingS
                                             spacing: Theme.spacingM
 
-                                            DankIcon {
+                                            DIcon {
                                                 name: root.ignoreWindowClosed ? "check_box" : "check_box_outline_blank"
                                                 color: root.ignoreWindowClosed ? Theme.primary : Theme.surfaceVariantText
                                                 size: Theme.iconSize
@@ -857,7 +858,7 @@ PluginComponent {
                                     anchors.margins: Theme.spacingM
                                     spacing: Theme.spacingM
 
-                                    DankIcon {
+                                    DIcon {
                                         name: root.showInBar ? "check_box" : "check_box_outline_blank"
                                         color: root.showInBar ? Theme.primary : Theme.surfaceVariantText
                                         size: Theme.iconSize
@@ -887,7 +888,7 @@ PluginComponent {
 
                             // Restart (rescan presets / reload settings) —
                             // no Refresh button: all state is reactive now.
-                            DankButton {
+                            DButton {
                                 text: "Restart Daemon"
                                 width: parent.width
                                 height: 36
